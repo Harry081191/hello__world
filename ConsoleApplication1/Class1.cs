@@ -33,6 +33,8 @@ namespace ConsoleApplication1
         static string ccMail1 = "yuan1246@gmail.com";      
         static string ccMail2 = "e27216@metro.taipei";
         static string displayName = "臺北捷運公司人力處";
+        static string isTest = "Y";
+        static string testEmpID;
 
         static string senddate = "6";
 
@@ -44,7 +46,6 @@ namespace ConsoleApplication1
         {
 
             string filename;
-            maillist = getMailList();
             if (args == null)
             {
                 args = new string[5];
@@ -52,15 +53,34 @@ namespace ConsoleApplication1
             }
           
             {
+                Console.WriteLine("是否為測試信(Y/N) : ");
+                isTest = Console.ReadLine();
+                Console.WriteLine("是否為測試信(Y/N) : " + isTest);
+                if (isTest != "Y" || isTest != "N")
+                {
+                    isTest = "Y";
+                }
+
+                if (isTest == "Y")
+                {
+                    Console.WriteLine("請輸入測試者員編(請填六碼數字，若為多人請用逗點(,)隔開) : ");
+                    testEmpID = Console.ReadLine();
+                    Console.WriteLine("測試者員編 : " + testEmpID);
+                }
+
                 Console.WriteLine("寄件者中文名稱 : ");
                 displayName = Console.ReadLine();
                 Console.WriteLine("寄件者中文名稱 : " + displayName);
+
                 Console.WriteLine("寄件者信箱 : ");
                 mailFrom = Console.ReadLine();
                 Console.WriteLine("寄件者信箱 : " + mailFrom);
+
                 Console.WriteLine("請輸入主旨 : ");
                 filename = Console.ReadLine();
                 Console.WriteLine("主旨 : " + filename);
+
+                maillist = getMailList();
 
                 try
                 {
@@ -114,7 +134,23 @@ namespace ConsoleApplication1
         {
             //DataSet t = new DataSet();
             //修改email取得條件，若無指定email則取公司email
-            string strCom = "SELECT A.[EMP_ID] ,A.[OFFICIAL_EMAIL_ADDR] AS [EMAIL_ADDR] ,A.NAME FROM [HU].[dbo].[HUDATA] A LEFT JOIN [HU].[dbo].[HUBASIC] B ON B.EMP_ID = A.EMP_ID WHERE ISNULL(B.QUIT_DATE,'') = '' AND A.EMP_ID IN('027216','001733')"; //,'027567','001469','027329','023616'
+            string strCom = "SELECT A.[EMP_ID] ,A.[OFFICIAL_EMAIL_ADDR] AS [EMAIL_ADDR] ,A.NAME FROM [HU].[dbo].[HUDATA] A LEFT JOIN [HU].[dbo].[HUBASIC] B ON B.EMP_ID = A.EMP_ID WHERE ISNULL(B.QUIT_DATE,'') = ''"; 
+            if(isTest == "Y")
+            {
+                string[] t = testEmpID.Split(',');
+                strCom += " AND A.EMP_ID IN(";
+                for (int i = 0; i < t.Length;i++ )
+                {
+                    if (i == t.Length - 1)
+                    {
+                        strCom += "'" + t[i] + "')";
+                    }
+                    else
+                    {
+                        strCom += "'" + t[i] + "',";
+                    }
+                }
+            }
             SqlConnection sqlCon = new SqlConnection(connStr);
             SqlDataAdapter sqlDA = new SqlDataAdapter(strCom, sqlCon);
             DataTable dtResult = new DataTable();

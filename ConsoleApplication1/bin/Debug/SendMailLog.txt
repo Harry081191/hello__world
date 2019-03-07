@@ -5824,3 +5824,6 @@
 員編 : 027567,Email : e27567@mail.trtc.com.tw,寄送成功
 員編 : 001733,Email : anthem@metro.taipei                                                 ,寄送成功
 員編 : 027216,Email : e27216@metro.taipei,寄送成功
+員編 : 002000,Email : e02000@metro.taipei,寄送成功
+員編 : 027182,Email : e27182@metro.taipei,寄送成功
+員編 : 027216,Email : e27216@metro.taipei,寄送成功
