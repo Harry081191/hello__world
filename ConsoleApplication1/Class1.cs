@@ -56,7 +56,7 @@ namespace ConsoleApplication1
                 Console.WriteLine("是否為測試信(Y/N) : ");
                 isTest = Console.ReadLine();
                 Console.WriteLine("是否為測試信(Y/N) : " + isTest);
-                if (isTest != "Y" || isTest != "N")
+                if (isTest != "Y" && isTest != "N")
                 {
                     isTest = "Y";
                 }
