@@ -35,6 +35,7 @@ namespace ConsoleApplication1
         static string displayName = "臺北捷運公司人力處";
         static string isTest = "Y";
         static string testEmpID;
+        static string addFile;
 
         static string senddate = "6";
 
@@ -79,6 +80,14 @@ namespace ConsoleApplication1
                 Console.WriteLine("請輸入主旨 : ");
                 filename = Console.ReadLine();
                 Console.WriteLine("主旨 : " + filename);
+
+                Console.WriteLine("是否夾帶附件(Y/N) : ");
+                addFile = Console.ReadLine();
+                Console.WriteLine("夾帶附件 : " + addFile);
+                if (addFile != "Y" && addFile != "N")
+                {
+                    addFile = "N";
+                }
 
                 maillist = getMailList();
 
@@ -255,21 +264,24 @@ namespace ConsoleApplication1
             StreamWriter sw = new StreamWriter(fs);
             try
             {
-            //將範本內的特定變數作取代 
-            strBody = strBody.Replace("$MemberName$", name);
-            oMessage.Body = strBody;
-            //oMessage.Bcc.Add(ccMail1);
-            //oMessage.Bcc.Add(ccMail2);
+                //將範本內的特定變數作取代 
+                strBody = strBody.Replace("$MemberName$", name);
+                oMessage.Body = strBody;
+                //oMessage.Bcc.Add(ccMail1);
+                //oMessage.Bcc.Add(ccMail2);
 
-           // oMessage.CC.Add
-            /*
+               // oMessage.CC.Add
+                /*
             
-            oMessage.CC.Add(ccMail2);
-            */
+                oMessage.CC.Add(ccMail2);
+                */
           
                 //MemoryStream ms = new MemoryStream(data);
+                if (addFile == "Y")
+                {
+                    oMessage.Attachments.Add(new Attachment("File.png"));
+                }
 
-                oMessage.Attachments.Add(new Attachment("File.png")); 
                 SmtpClient smtp = new SmtpClient();
                 smtp.Credentials = new System.Net.NetworkCredential("human@metro.taipei", "Txc9PnUL!");
                 //smtp.Port = 587;
