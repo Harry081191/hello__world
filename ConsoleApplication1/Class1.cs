@@ -279,7 +279,7 @@ namespace ConsoleApplication1
                 //MemoryStream ms = new MemoryStream(data);
                 if (addFile == "Y")
                 {
-                    oMessage.Attachments.Add(new Attachment("File.png"));
+                    oMessage.Attachments.Add(new Attachment("File.pdf"));
                 }
 
                 SmtpClient smtp = new SmtpClient();

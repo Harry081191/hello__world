@@ -18163,3 +18163,7 @@
 員編 : 055394,Email : e55394@mail.trtc.com.tw,寄送失敗
 員編 : 055395,Email : e55395@mail.trtc.com.tw,寄送失敗
 員編 : 055396,Email : e55396@mail.trtc.com.tw,寄送失敗
+員編 : 027216,Email : e27216@metro.taipei,寄送成功
+員編 : 001187,Email : miffy@metro.taipei                                                  ,寄送成功
+員編 : 023570,Email : e23570@metro.taipei,寄送成功
+員編 : 027216,Email : e27216@metro.taipei,寄送成功
