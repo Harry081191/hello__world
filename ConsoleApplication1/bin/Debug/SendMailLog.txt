@@ -18170,3 +18170,7 @@
 員編 : 001187,Email : miffy@metro.taipei                                                  ,寄送成功
 員編 : 023570,Email : e23570@metro.taipei,寄送成功
 員編 : 027216,Email : e27216@metro.taipei,寄送成功
+員編 : 027216,Email : e27216@metro.taipei,寄送成功
+員編 : 001763,Email : fion@metro.taipei                                                   ,寄送成功
+員編 : 027216,Email : e27216@metro.taipei,寄送成功
+員編 : 001763,Email : fion@metro.taipei                                                   ,寄送成功

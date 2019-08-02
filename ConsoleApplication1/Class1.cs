@@ -36,6 +36,7 @@ namespace ConsoleApplication1
         static string isTest = "Y";
         static string testEmpID;
         static string addFile;
+        static string addFileName;
 
         static string senddate = "6";
 
@@ -54,9 +55,9 @@ namespace ConsoleApplication1
             }
           
             {
-                Console.WriteLine("是否為測試信(Y/N) : ");
+                Console.WriteLine("是否為測試信或指定送信(Y/N) : ");
                 isTest = Console.ReadLine();
-                Console.WriteLine("是否為測試信(Y/N) : " + isTest);
+                Console.WriteLine("是否為測試信或指定送信(Y/N) : " + isTest);
                 if (isTest != "Y" && isTest != "N")
                 {
                     isTest = "Y";
@@ -64,9 +65,9 @@ namespace ConsoleApplication1
 
                 if (isTest == "Y")
                 {
-                    Console.WriteLine("請輸入測試者員編(請填六碼數字，若為多人請用逗點(,)隔開) : ");
+                    Console.WriteLine("請輸入指定員編(請填六碼數字，若為多人請用逗點(,)隔開) : ");
                     testEmpID = Console.ReadLine();
-                    Console.WriteLine("測試者員編 : " + testEmpID);
+                    Console.WriteLine("指定員編 : " + testEmpID);
                 }
 
                 Console.WriteLine("寄件者中文名稱 : ");
@@ -87,6 +88,12 @@ namespace ConsoleApplication1
                 if (addFile != "Y" && addFile != "N")
                 {
                     addFile = "N";
+                }
+                if (addFile == "Y")
+                {
+                    Console.WriteLine("請輸入附檔名稱 : ");
+                    addFileName = Console.ReadLine();
+                    Console.WriteLine("附件名稱 : " + addFileName);
                 }
 
                 maillist = getMailList();
@@ -279,7 +286,7 @@ namespace ConsoleApplication1
                 //MemoryStream ms = new MemoryStream(data);
                 if (addFile == "Y")
                 {
-                    oMessage.Attachments.Add(new Attachment("File.pdf"));
+                    oMessage.Attachments.Add(new Attachment(addFileName));
                 }
 
                 SmtpClient smtp = new SmtpClient();
