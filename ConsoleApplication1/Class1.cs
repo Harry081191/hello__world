@@ -101,7 +101,7 @@ namespace ConsoleApplication1
                     {
                         HtmlWithAttachment(maillist.Rows[i][0].ToString(), maillist.Rows[i][2].ToString(), mailFrom, maillist.Rows[i][1].ToString(), filename);
                         Console.WriteLine("send mail to :" + maillist.Rows[i][0].ToString() + ", " + maillist.Rows[i][1].ToString());
-                        System.Threading.Thread.Sleep(500);
+                        System.Threading.Thread.Sleep(3000);
                     } 
                     #endregion
                         
