@@ -22,10 +22,11 @@ namespace ConsoleApplication1
     {
         static DataTable maillist = new DataTable();
         static string connStr = "server=hnamgt.trtc.com.tw; database=HUDB; uid=huadmin; pwd=Db!sA@mail.trtc.com.tw@2006;";
-        static string mailFrom = "human@metro.taipei";
+        static string mailFrom;
         static string ccMail1 = "yuan1246@gmail.com";      
         static string ccMail2 = "e27216@metro.taipei";
-        static string displayName = "臺北捷運公司人力處";
+        static string displayName;
+        static string mailPassword;
         static string isTest = "Y";
         static string testEmpID;
         static string addFile;
@@ -73,6 +74,10 @@ namespace ConsoleApplication1
                 Console.WriteLine("寄件者信箱 : ");
                 mailFrom = Console.ReadLine();
                 Console.WriteLine("寄件者信箱 : " + mailFrom);
+
+                Console.WriteLine("寄件者密碼 : ");
+                mailPassword = Console.ReadLine();
+                Console.WriteLine("寄件者密碼 : " + mailPassword);
 
                 Console.WriteLine("請輸入主旨 : ");
                 filename = Console.ReadLine();
@@ -313,7 +318,7 @@ namespace ConsoleApplication1
                 }
 
                 SmtpClient smtp = new SmtpClient();
-                smtp.Credentials = new System.Net.NetworkCredential("human@metro.taipei", "Txc9PnUL!");
+                smtp.Credentials = new System.Net.NetworkCredential(mailFrom, mailPassword);
                 //smtp.Port = 587;
                 smtp.Host = "mail.metro.taipei";
                 //啟動SSL 
