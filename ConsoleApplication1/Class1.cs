@@ -32,6 +32,8 @@ namespace ConsoleApplication1
         static string testEmpID;
         static string addFile;
         static string addFileName;
+        static string addImage;
+        static string addImageName;
 
         static string senddate = "6";
 
@@ -76,13 +78,27 @@ namespace ConsoleApplication1
                 mailFrom = Console.ReadLine();
                 Console.WriteLine("寄件者信箱 : " + mailFrom);
 
-                //Console.WriteLine("寄件者密碼 : ");
-                //mailPassword = Console.ReadLine();
-                //Console.WriteLine("寄件者密碼 : " + mailPassword);
+                Console.WriteLine("寄件者密碼 : ");
+                mailPassword = Console.ReadLine();
+                Console.WriteLine("寄件者密碼 : " + mailPassword);
 
                 Console.WriteLine("請輸入主旨 : ");
                 filename = Console.ReadLine();
                 Console.WriteLine("主旨 : " + filename);
+
+                Console.WriteLine("是否貼上圖片(Y/N) : ");
+                addImage = Console.ReadLine();
+                Console.WriteLine("貼上圖片 : " + addImage);
+                if (addImage != "Y" && addImage != "N")
+                {
+                    addImage = "N";
+                }
+                if (addImage == "Y")
+                {
+                    Console.WriteLine("請輸入圖片名稱 : ");
+                    addImageName = Console.ReadLine();
+                    Console.WriteLine("圖片名稱 : " + addImageName);
+                }
 
                 Console.WriteLine("是否夾帶附件(Y/N) : ");
                 addFile = Console.ReadLine();
@@ -279,21 +295,21 @@ namespace ConsoleApplication1
             string strBody = "";
 
             //讀取信件範本 
-            //try
-            //{
-            //    sr = new StreamReader("./template.html", Encoding.GetEncoding(950), true);
-            //    strBody = sr.ReadToEnd();
-                
-            //}
-            //catch (Exception ex)
-            //{
-                
-            //    throw ex;
-            //}
-            //finally
-            //{
-            //    sr.Close();
-            //}
+            try
+            {
+                sr = new StreamReader("./template.html", Encoding.GetEncoding(950), true);
+                strBody = sr.ReadToEnd();
+
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                sr.Close();
+            }
 
             //增加寄送LOG寫入
             FileStream fs = new FileStream("./SendMailLog.txt", FileMode.Append);
@@ -302,27 +318,36 @@ namespace ConsoleApplication1
             {
                 //將範本內的特定變數作取代 
                 strBody = strBody.Replace("$MemberName$", name);
+                //oMessage.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(strBody, null, "text/plain"));
                 //oMessage.Body = strBody;
 
                 #region -- 信件附圖 --
-                //建立連結資源
-                var res = new LinkedResource("leeandy.jpg");
-                var res1 = new LinkedResource("leeandy1.jpg");
-                var res2 = new LinkedResource("leeandy2.jpg");
-                res.ContentId = Guid.NewGuid().ToString();
-                res1.ContentId = Guid.NewGuid().ToString();
-                res2.ContentId = Guid.NewGuid().ToString();
-                //使用<img src="/img/loading.svg" data-src="cid:..."方式引用內嵌圖片
-                var htmlBody = $@"<div><img src='cid:{res1.ContentId}'/></div><div><img src='cid:{res2.ContentId}'/></div><div><a href='https://www.facebook.com/lee.andy.73307634/'><img src='cid:{res.ContentId}'/></a></div>";
-                //建立AlternativeView
-                var altView = AlternateView.CreateAlternateViewFromString(
-                    htmlBody, null, MediaTypeNames.Text.Html);
-                //將圖檔資源加入AlternativeView
-                altView.LinkedResources.Add(res);
-                altView.LinkedResources.Add(res1);
-                altView.LinkedResources.Add(res2);
-                //將AlternativeView加入MailMessage
-                oMessage.AlternateViews.Add(altView); 
+                if (addImage == "Y")
+                {
+                    string[] arryImageName = addImageName.Split(',');
+                    LinkedResource[] res = new LinkedResource[arryImageName.Length];
+                    AlternateView altView = AlternateView.CreateAlternateViewFromString(strBody, null, MediaTypeNames.Text.Html);
+                    for (int i = 0; i < arryImageName.Length; i++)
+                    {
+                        //建立連結資源
+                        res[i] = new LinkedResource(arryImageName[i]);
+                        res[i].ContentId = Guid.NewGuid().ToString();
+                    }
+                    for (int i = 0; i < arryImageName.Length; i++)
+                    {
+                        //使用<img src="/img/loading.svg" data-src="cid:..."方式引用內嵌圖片
+                        strBody += $@"<div><img src='cid:{res[i].ContentId}'/></div>";
+                        //建立AlternativeView
+                        altView = AlternateView.CreateAlternateViewFromString(strBody, null, MediaTypeNames.Text.Html);
+                    }
+                    for (int i = 0; i < arryImageName.Length; i++)
+                    {
+                        //將圖檔資源加入AlternativeView
+                        altView.LinkedResources.Add(res[i]);
+                    }
+                    //將AlternativeView加入MailMessage
+                    oMessage.AlternateViews.Add(altView);
+                }
                 #endregion
 
                 //oMessage.Bcc.Add(ccMail1);
@@ -337,12 +362,16 @@ namespace ConsoleApplication1
                 //MemoryStream ms = new MemoryStream(data);
                 if (addFile == "Y")
                 {
-                    oMessage.Attachments.Add(new Attachment(addFileName));
+                    string[] arryFileName = addFileName.Split(',');
+                    for (int i = 0; i < arryFileName.Length; i++)
+                    {
+                        oMessage.Attachments.Add(new Attachment(arryFileName[i]));
+                    }
                 }
 
                 SmtpClient smtp = new SmtpClient();
-                //smtp.Credentials = new System.Net.NetworkCredential(mailFrom, mailPassword);
-                smtp.Credentials = new System.Net.NetworkCredential("e27216@metro.taipei", "Ijd:buUC");
+                smtp.Credentials = new System.Net.NetworkCredential(mailFrom, mailPassword);
+                //smtp.Credentials = new System.Net.NetworkCredential("e27216@metro.taipei", "Ijd:buUC");
                 //smtp.Port = 587;
                 smtp.Host = "mail.metro.taipei";
                 //啟動SSL 
