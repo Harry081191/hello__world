@@ -37,11 +37,10 @@ D:\莊沛綸\人事系統\人事專用程式\SendReview\ConsoleApplication1\obj\
 D:\莊沛綸\人事系統\人事專用程式\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.pdb
 D:\莊沛綸\人事系統\人事專用程式\SendReview\ConsoleApplication1\bin\Debug\ConsoleApplication1.exe
 D:\莊沛綸\人事系統\人事專用程式\SendReview\ConsoleApplication1\bin\Debug\ConsoleApplication1.pdb
-D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.ResolveComReference.cache
-D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.exe
-D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.pdb
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\bin\Debug\ConsoleApplication1.exe
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\bin\Debug\ConsoleApplication1.pdb
-D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.AssemblyReference.cache
+D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.ResolveComReference.cache
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.CoreCompileInputs.cache
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.CopyComplete
+D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.exe
+D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.pdb

@@ -12,6 +12,7 @@ using iTextSharp.text.pdf;
 using System.Collections.Generic;
 using System.Text;
 using System.Data.OleDb;
+using System.Net.Mime;
 
 namespace ConsoleApplication1
 {
@@ -75,9 +76,9 @@ namespace ConsoleApplication1
                 mailFrom = Console.ReadLine();
                 Console.WriteLine("寄件者信箱 : " + mailFrom);
 
-                Console.WriteLine("寄件者密碼 : ");
-                mailPassword = Console.ReadLine();
-                Console.WriteLine("寄件者密碼 : " + mailPassword);
+                //Console.WriteLine("寄件者密碼 : ");
+                //mailPassword = Console.ReadLine();
+                //Console.WriteLine("寄件者密碼 : " + mailPassword);
 
                 Console.WriteLine("請輸入主旨 : ");
                 filename = Console.ReadLine();
@@ -278,21 +279,21 @@ namespace ConsoleApplication1
             string strBody = "";
 
             //讀取信件範本 
-            try
-            {
-                sr = new StreamReader("./template.html", Encoding.GetEncoding(950), true);
-                strBody = sr.ReadToEnd();
+            //try
+            //{
+            //    sr = new StreamReader("./template.html", Encoding.GetEncoding(950), true);
+            //    strBody = sr.ReadToEnd();
                 
-            }
-            catch (Exception ex)
-            {
+            //}
+            //catch (Exception ex)
+            //{
                 
-                throw ex;
-            }
-            finally
-            {
-                sr.Close();
-            }
+            //    throw ex;
+            //}
+            //finally
+            //{
+            //    sr.Close();
+            //}
 
             //增加寄送LOG寫入
             FileStream fs = new FileStream("./SendMailLog.txt", FileMode.Append);
@@ -301,16 +302,38 @@ namespace ConsoleApplication1
             {
                 //將範本內的特定變數作取代 
                 strBody = strBody.Replace("$MemberName$", name);
-                oMessage.Body = strBody;
+                //oMessage.Body = strBody;
+
+                #region -- 信件附圖 --
+                //建立連結資源
+                var res = new LinkedResource("leeandy.jpg");
+                var res1 = new LinkedResource("leeandy1.jpg");
+                var res2 = new LinkedResource("leeandy2.jpg");
+                res.ContentId = Guid.NewGuid().ToString();
+                res1.ContentId = Guid.NewGuid().ToString();
+                res2.ContentId = Guid.NewGuid().ToString();
+                //使用<img src="/img/loading.svg" data-src="cid:..."方式引用內嵌圖片
+                var htmlBody = $@"<div><img src='cid:{res1.ContentId}'/></div><div><img src='cid:{res2.ContentId}'/></div><div><a href='https://www.facebook.com/lee.andy.73307634/'><img src='cid:{res.ContentId}'/></a></div>";
+                //建立AlternativeView
+                var altView = AlternateView.CreateAlternateViewFromString(
+                    htmlBody, null, MediaTypeNames.Text.Html);
+                //將圖檔資源加入AlternativeView
+                altView.LinkedResources.Add(res);
+                altView.LinkedResources.Add(res1);
+                altView.LinkedResources.Add(res2);
+                //將AlternativeView加入MailMessage
+                oMessage.AlternateViews.Add(altView); 
+                #endregion
+
                 //oMessage.Bcc.Add(ccMail1);
                 //oMessage.Bcc.Add(ccMail2);
 
-               // oMessage.CC.Add
+                // oMessage.CC.Add
                 /*
             
                 oMessage.CC.Add(ccMail2);
                 */
-          
+
                 //MemoryStream ms = new MemoryStream(data);
                 if (addFile == "Y")
                 {
@@ -318,7 +341,8 @@ namespace ConsoleApplication1
                 }
 
                 SmtpClient smtp = new SmtpClient();
-                smtp.Credentials = new System.Net.NetworkCredential(mailFrom, mailPassword);
+                //smtp.Credentials = new System.Net.NetworkCredential(mailFrom, mailPassword);
+                smtp.Credentials = new System.Net.NetworkCredential("e27216@metro.taipei", "Ijd:buUC");
                 //smtp.Port = 587;
                 smtp.Host = "mail.metro.taipei";
                 //啟動SSL 
