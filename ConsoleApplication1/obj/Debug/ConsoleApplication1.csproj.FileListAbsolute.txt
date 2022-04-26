@@ -44,3 +44,4 @@ D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Deb
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.CopyComplete
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.exe
 D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.pdb
+D:\莊沛綸\其他小功能\寄信功能\SendReview\ConsoleApplication1\obj\Debug\ConsoleApplication1.csproj.AssemblyReference.cache

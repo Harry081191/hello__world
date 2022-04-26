@@ -320,13 +320,14 @@ namespace ConsoleApplication1
                 strBody = strBody.Replace("$MemberName$", name);
                 //oMessage.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(strBody, null, "text/plain"));
                 //oMessage.Body = strBody;
+                AlternateView altView = AlternateView.CreateAlternateViewFromString(strBody, null, MediaTypeNames.Text.Html);
 
                 #region -- 信件附圖 --
                 if (addImage == "Y")
                 {
                     string[] arryImageName = addImageName.Split(',');
                     LinkedResource[] res = new LinkedResource[arryImageName.Length];
-                    AlternateView altView = AlternateView.CreateAlternateViewFromString(strBody, null, MediaTypeNames.Text.Html);
+  
                     for (int i = 0; i < arryImageName.Length; i++)
                     {
                         //建立連結資源
@@ -346,10 +347,11 @@ namespace ConsoleApplication1
                         altView.LinkedResources.Add(res[i]);
                     }
                     //將AlternativeView加入MailMessage
-                    oMessage.AlternateViews.Add(altView);
+                    
                 }
                 #endregion
 
+                oMessage.AlternateViews.Add(altView);
                 //oMessage.Bcc.Add(ccMail1);
                 //oMessage.Bcc.Add(ccMail2);
 
