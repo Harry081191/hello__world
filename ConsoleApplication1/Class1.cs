@@ -242,7 +242,10 @@ namespace ConsoleApplication1
             //OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + filePath + ";Extended Properties='Excel 8.0;HDR=YES;IMEX=1;Readonly=0'");
 
             //Office 2007
-            OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + filePath + ";Extended Properties='Excel 12.0 Xml;HDR=YES'");
+            //OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + filePath + ";Extended Properties='Excel 12.0 Xml;HDR=YES'");
+
+            //Office 2010
+            OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.ACE.OLEDB.14.0;Data Source=" + filePath + ";Extended Properties='Excel 12.0 Xml;HDR=YES'");
 
             OleDbDataAdapter da = new OleDbDataAdapter(sql, conn);
             DataTable dt = new DataTable();
