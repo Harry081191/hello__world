@@ -1,18 +1,16 @@
 using System;
 using System.IO;
-using System.Collections;
-using System.ComponentModel;
 using System.Data;
-using System.Net;
 using System.Net.Mail;
-using System.Data.SqlClient;
-using System.Reflection;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
 using System.Collections.Generic;
 using System.Text;
 using System.Data.OleDb;
 using System.Net.Mime;
+using NPOI.HSSF.UserModel;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 
 namespace ConsoleApplication1
 {
@@ -203,7 +201,7 @@ namespace ConsoleApplication1
 
             try
             {
-                dtResult = GetExcelDataTable(filepath, sql);
+                dtResult = GetExcelDataTable(filepath);
             }
             catch (Exception e)
             {
@@ -236,22 +234,47 @@ namespace ConsoleApplication1
             return dtResult;
         }
 
-        private static DataTable GetExcelDataTable(string filePath, string sql)
+        private static DataTable GetExcelDataTable(string filePath)
         {
-            //Office 2003
-            //OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + filePath + ";Extended Properties='Excel 8.0;HDR=YES;IMEX=1;Readonly=0'");
-
-            //Office 2007
-            //OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + filePath + ";Extended Properties='Excel 12.0 Xml;HDR=YES'");
-
-            //Office 2010
-            OleDbConnection conn = new OleDbConnection(@"Provider=Microsoft.ACE.OLEDB.14.0;Data Source=" + filePath + ";Extended Properties='Excel 12.0 Xml;HDR=YES'");
-
-            OleDbDataAdapter da = new OleDbDataAdapter(sql, conn);
             DataTable dt = new DataTable();
-            da.Fill(dt);
-            dt.TableName = "tmp";
-            conn.Close();
+
+            using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+            {
+                IWorkbook workbook;
+                if (filePath.EndsWith(".xlsx"))
+                {
+                    workbook = new XSSFWorkbook(fs);
+                }
+                else
+                {
+                    workbook = new HSSFWorkbook(fs);
+                }
+
+                ISheet sheet = workbook.GetSheetAt(0);
+
+                //建立表頭
+                IRow headerRow = sheet.GetRow(0);
+                for (int i = 0; i < headerRow.LastCellNum; i++)
+                {
+                    dt.Columns.Add(headerRow.GetCell(i).ToString());
+                }
+
+                //填入數值
+                for (int i = 1; i <= sheet.LastRowNum; i++)
+                {
+                    IRow row = sheet.GetRow(i);
+                    DataRow dataRow = dt.NewRow();
+                    for (int j = 0; j < row.LastCellNum; j++)
+                    {
+                        ICell cell = row.GetCell(j);
+                        if (cell != null)
+                        {
+                            dataRow[j] = cell.ToString();
+                        }
+                    }
+                    dt.Rows.Add(dataRow);
+                }
+            }
             return dt;
         }
 
