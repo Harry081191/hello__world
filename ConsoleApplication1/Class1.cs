@@ -20,7 +20,6 @@ namespace ConsoleApplication1
     class Class1
     {
         static DataTable maillist = new DataTable();
-        static string connStr = "server=hnamgt.trtc.com.tw; database=HUDB; uid=huadmin; pwd=Db!sA@mail.trtc.com.tw@2006;";
         static string mailFrom;
         static string ccMail1 = "yuan1246@gmail.com";      
         static string ccMail2 = "e27216@metro.taipei";
@@ -50,24 +49,6 @@ namespace ConsoleApplication1
             }
           
             {
-                #region -- 指定送信(只能讀取資料庫) --
-                /*Console.WriteLine("是否為測試信或指定送信(Y/N) : ");
-                isTest = Console.ReadLine();
-                Console.WriteLine("是否為測試信或指定送信(Y/N) : " + isTest);
-                if (isTest != "Y" && isTest != "N")
-                {
-                    isTest = "Y";
-                }
-
-                if (isTest == "Y")
-                {
-                    Console.WriteLine("請輸入指定員編(請填六碼數字，若為多人請用逗點(,)隔開) : ");
-                    testEmpID = Console.ReadLine();
-                    Console.WriteLine("指定員編 : " + testEmpID);
-                }*/
-                
-                #endregion
-
                 Console.WriteLine("寄件者中文名稱 : ");
                 displayName = Console.ReadLine();
                 Console.WriteLine("寄件者中文名稱 : " + displayName);
@@ -125,33 +106,6 @@ namespace ConsoleApplication1
                     } 
                     #endregion
                         
-                    #region -- 原始寄信功能(須依預定清單寄送) --
-                    //using (StreamReader sr = new StreamReader(filename, System.Text.Encoding.UTF8))
-                    //{
-                    //    string line;
-
-
-                    //    while ((line = sr.ReadLine()) != null)
-                    //    {
-                    //        string[] t = line.Split(';');
-
-                    //        //if (t[1].Equals("23441") || t[1].Equals("24251") || t[1].Equals("24596") )
-                    //        if (true)
-                    //        {
-
-                    //            //sendMail(t[2] + " " + t[3], t[1], t[5], t[4], t[8] + "\n" + t[9] + "薪點", t[6].Trim() + "\n" + t[7], t[10] + "\n" + t[11] + "薪點", t[0], t[12] + "分 ", t[13] + "等", t[14], t[15]);
-
-
-                    //            //測試用寄信程式
-                    //            /*
-                    //            sendMail(t[2] + " " + t[3], t[1], t[5], t[4], t[8] + "\n" + t[9] + "薪點", t[6].Trim() + "\n" + t[7], t[10] + "\n" + t[11] + "薪點", t[0], t[12] + "分 ", t[13] + "等", t[14], "k62350poso");
-                    //             * */
-                    //            Console.WriteLine("send mail to :" + t[2]);
-                    //            System.Threading.Thread.Sleep(500);
-                    //        }
-                    //    }
-                    //} 
-                    #endregion
                 }
                 catch (Exception e)
                 {
@@ -165,33 +119,6 @@ namespace ConsoleApplication1
 
         static DataTable getMailList()
         {
-            #region -- 讀取資料庫 --
-            //DataSet t = new DataSet();
-            //修改email取得條件，若無指定email則取公司email
-            /*string strCom = "SELECT A.[EMP_ID] ,A.[OFFICIAL_EMAIL_ADDR] AS [EMAIL_ADDR] ,A.NAME FROM [HU].[dbo].[HUDATA] A LEFT JOIN [HU].[dbo].[HUBASIC] B ON B.EMP_ID = A.EMP_ID WHERE ISNULL(B.QUIT_DATE,'') = ''";
-            
-            if(isTest == "Y")
-            {
-                string[] t = testEmpID.Split(',');
-                strCom += " AND A.EMP_ID IN(";
-                for (int i = 0; i < t.Length;i++ )
-                {
-                    if (i == t.Length - 1)
-                    {
-                        strCom += "'" + t[i] + "')";
-                    }
-                    else
-                    {
-                        strCom += "'" + t[i] + "',";
-                    }
-                }
-            }
-            SqlConnection sqlCon = new SqlConnection(connStr);
-            SqlDataAdapter sqlDA = new SqlDataAdapter(strCom, sqlCon);
-            DataTable dtResult = new DataTable();*/
-            
-            #endregion
-
             #region -- 讀取EXCEL --
             string tableName = "[Sheet1$]";//在頁簽名稱後加$，再用中括號[]包起來
             string sql = "select * from " + tableName;//SQL查詢
@@ -208,28 +135,6 @@ namespace ConsoleApplication1
                 Console.WriteLine("取得mail清單失敗。", true);
                 throw e;
             }
-
-            #region -- HashTable寫法 --
-            //DataRow dr;
-            //ArrayList al = null;
-            //String id = null;//員工編號
-            //if (!dtResult.Rows.Count.Equals(0))
-            //{
-            //    for (int i = 0; i < dtResult.Rows.Count; i++)
-            //    {
-            //        dr = dtResult.Rows[i];
-
-            //        //如果為不同員工則產生新ArrayList儲存Email
-
-            //        t[dr["emp_id"].ToString().Trim()] = dr["EMAIL_ADDR"].ToString().Trim();
-            //        Console.WriteLine("mail:" + dr["emp_id"].ToString().Trim() + "," + dr["EMAIL_ADDR"].ToString().Trim(), true);
-
-
-
-
-            //    }
-            //} 
-            #endregion
 
             return dtResult;
         }
@@ -282,19 +187,6 @@ namespace ConsoleApplication1
         {
             string temp = oTo;
             //temp = ccMail2; //測試開這行就好
-            #region -- 原始寫法 --
-            //temp = temp.PadLeft(6, '0');
-            //if (maillist[temp] != null)
-            //{
-            //    temp = (string)maillist[temp];
-            //    //temp = ccMail2; //測試開這行就好
-            //}
-            //else
-            //{
-            //    Console.WriteLine("no mail address for:" + temp);
-            //    temp = ccMail1;
-            //} 
-            #endregion
 
             MailMessage oMessage = new MailMessage();
             oMessage.From = new MailAddress(oFrom, displayName);
@@ -451,20 +343,7 @@ namespace ConsoleApplication1
             AcroFields pdfFormFields = pdfStamper.AcroFields;
 
             BaseFont chinese = BaseFont.CreateFont(@"c:\windows\Fonts\kaiu.ttf", BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
-            //BaseFont bfChinese = BaseFont.createFont("STSong-Light", "UniGB-UCS2-H", BaseFont.NOT_EMBEDDED);
             iTextSharp.text.Font FontChinese = new iTextSharp.text.Font(chinese, 12, iTextSharp.text.Font.NORMAL);
-            /*
-             *   Dim p As AcroFields.FieldPosition
-                  Dim ps As IList(Of AcroFields.FieldPosition) = pdfformfields.GetFieldPositions("Title")
-                  p = ps(0)
-                  Dim ct As ColumnText = New ColumnText(Pdfstamper.GetOverContent(p.page))
-                  ct.SetSimpleColumn(New Phrase("101年度***認證初級考試(樣張)", New Font(BaseFont.CreateFont("c:\windows\fonts\kaiu.ttf", BaseFont.IDENTITY_H, BaseFont.EMBEDDED), 12)), p.position.Left, p.position.Bottom, p.position.Right, p.position.Top, 12, Element.ALIGN_LEFT)
-                  ct.Go()
-                  pdfformfields.RemoveField("Title")
-             * 
-             * 
-             * */
-
 
 
             setcolumn("name", name, pdfFormFields, pdfStamper, 18);
@@ -487,7 +366,6 @@ namespace ConsoleApplication1
             memory.Close();
             byte[] pdfByte = memory.ToArray();
 
-            //HtmlWithAttachment(eid, name, mailFrom, pdfByte);
         }
 
 
