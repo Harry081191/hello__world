@@ -100,7 +100,13 @@ namespace ConsoleApplication1
                     #region -- ¨Ì·Ó¦W³æ±H°e --
                     for (int i = 0; i < maillist.Rows.Count; i++)
                     {
-                        HtmlWithAttachment(maillist.Rows[i][0].ToString(), maillist.Rows[i][2].ToString(), mailFrom, maillist.Rows[i][1].ToString(), filename);
+                        HtmlWithAttachment(
+                            maillist.Rows[i][0].ToString(),
+                            maillist.Rows[i][2].ToString(),
+                            mailFrom,
+                            maillist.Rows[i][1].ToString(),
+                            filename
+                        );
                         Console.WriteLine("send mail to :" + maillist.Rows[i][0].ToString() + ", " + maillist.Rows[i][1].ToString());
                         System.Threading.Thread.Sleep(3000);
                     } 
